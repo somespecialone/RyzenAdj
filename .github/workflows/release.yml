@@ -150,12 +150,13 @@ jobs:
         copy win32/readjustService.ps1 release/
         copy win32/demo.bat release/
         copy win32/RyzenAdjServiceTask.xml.template release/
+        copy examples/* release/
 
     - name: Package
       shell: pwsh
       run: |
         New-Item -ItemType Directory -Force -Path dist
-        Remove-Item "release/*.lib", "release/*.exp", "release/*.dll", "release/*.sys" -ErrorAction SilentlyContinue
+        Remove-Item "release/*.lib", "release/*.exp" -ErrorAction SilentlyContinue
         Compress-Archive -Path release/* -DestinationPath "dist/ryzenadj-win64.zip"
 
         New-Item -ItemType Directory -Force -Path lib-release
