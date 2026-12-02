@@ -27,8 +27,8 @@ jobs:
       with:
         name: ryzenadj-win64-debug
         path: |
-          debug/ryzenadj.exe
           debug/libryzenadj.dll
+          debug/RyzenSMU.bin
 
 #    - name: Test Scripts
 #      shell: pwsh
